@@ -1,0 +1,17 @@
+{
+  "name": "termcraft-mcp",
+  "description": "The TermCraft plugin for Claude Code: the MCP connection to the TermCraft Mac app and a skill for working on its hosts.",
+  "owner": {
+    "name": "Marlon Lange",
+    "url": "https://termcraft.app"
+  },
+  "plugins": [
+    {
+      "name": "termcraft",
+      "source": "./",
+      "description": "Use the SSH hosts saved in TermCraft from Claude Code, with per-host access levels, approvals and Touch ID for production.",
+      "category": "devops",
+      "tags": ["ssh", "mcp", "macos"]
+    }
+  ]
+}

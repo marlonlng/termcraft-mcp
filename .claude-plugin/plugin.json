@@ -1,0 +1,34 @@
+{
+  "name": "termcraft",
+  "displayName": "TermCraft",
+  "version": "1.0.0",
+  "description": "Connects Claude Code to the SSH hosts in the TermCraft Mac app. You set per host what agents can touch; production hosts and destructive commands need Touch ID.",
+  "author": {
+    "name": "Marlon Lange",
+    "url": "https://termcraft.app"
+  },
+  "homepage": "https://termcraft.app",
+  "repository": "https://github.com/marlonlng/termcraft-mcp",
+  "license": "MIT",
+  "keywords": ["ssh", "mcp", "macos", "devops", "servers", "touch-id"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/marlonlng/termcraft-mcp#readme",
+  "supportUrl": "https://github.com/marlonlng/termcraft-mcp/issues",
+  "privacyPolicyUrl": "https://termcraft.app/app-privacy/",
+  "userConfig": {
+    "endpoint": {
+      "type": "string",
+      "title": "TermCraft MCP server URL",
+      "description": "Shown in TermCraft under Settings › AI Agents. Keep the default unless you changed the port there.",
+      "default": "http://127.0.0.1:47823/mcp",
+      "required": true
+    },
+    "access_token": {
+      "type": "string",
+      "title": "TermCraft access token",
+      "description": "Copy it from TermCraft under Settings › AI Agents. Claude Code keeps it in your system's secure credential store.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

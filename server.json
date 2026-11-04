@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.termcraft/termcraft",
+  "title": "TermCraft",
+  "description": "Mac SSH client with a local MCP server. Per-host agent access; production needs Touch ID.",
+  "version": "1.7.0",
+  "repository": {
+    "url": "https://github.com/marlonlng/termcraft-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://termcraft.app/agent-setup/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/marlonlng/termcraft-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ]
+}
