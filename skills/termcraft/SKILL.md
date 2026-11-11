@@ -47,4 +47,4 @@ TermCraft is a Mac SSH client. Its MCP server lets you run commands on hosts the
 
 - `create_host`, `update_host`, `create_snippet` and `generate_key` may need approval, depending on the user's settings. `delete_host` always needs approval with Touch ID.
 - Changing a host's address, port, user, key or environment always needs approval with Touch ID. A new address, port, user or key also resets the host to "With approval". You can't change access levels, set passwords or trust host keys.
-- If a host's key was never confirmed, ask the user to open the first connection in TermCraft. `open_session` only works for hosts with a confirmed host key; use it when the user wants to work in a terminal tab themselves.
+- If a host's key was never confirmed, ask the user to open the first connection in TermCraft. `open_session` only works for hosts with a confirmed host key; use it when the user wants to work in a terminal session themselves.

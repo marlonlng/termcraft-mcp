@@ -49,18 +49,17 @@ To approve anything in that list, you confirm with Touch ID or your Mac password
 
 ### Other controls
 
-- Allow for 10 minutes: for a normal command you can let the same client run more commands on the same host without asking for 10 minutes. TermCraft doesn't offer this for production hosts or destructive commands, and destructive commands still ask while a grant is active.
 - Timeout: if you don't answer an approval within two minutes, TermCraft treats it as denied.
-- Pause: AI Agents › Pause AI Agents (⌥⌘.) blocks every tool call, denies pending approvals and ends all 10-minute grants. The server keeps running, so agents get an error that says they are paused.
+- Pause: AI Agents › Pause AI Agents (⌥⌘.) blocks every tool call and denies pending approvals. The server keeps running, so agents get an error that says they are paused.
 - Library changes: a separate setting (Not allowed, With approval, Allowed; With approval by default) decides whether agents may create and change hosts and snippets and generate keys. Deleting a host always asks.
-- Retargeting: when a host's address, port, user or key changes, TermCraft sets the host back to With approval, deletes its stored password and ends its 10-minute grants.
+- Retargeting: when a host's address, port, user or key changes, TermCraft sets the host back to With approval and deletes its stored password.
 - Your terminal: after you approve or deny a command, TermCraft prints the command and up to 20 lines of its output, or the denial, above the prompt of an open session to that host. These lines are only shown on your Mac and are never sent to the host.
 - Activity log: TermCraft logs every tool call with time, client name, tool, host, command, outcome, exit code, duration and whether you approved it. The log stays on this Mac, is never synced and can be exported as CSV.
 
 ### Where the design has limits
 
 - The destructive-command check is a heuristic. It removes quotes before matching and covers common forms, but it can miss a command. Use With approval for hosts where any mistake matters.
-- Client names come from the clients themselves. Anyone who has the token is trusted equally, and 10-minute grants are tied to a host and a client name.
+- Client names come from the clients themselves. Anyone who has the token is trusted equally.
 
 ## What agents can see and what they can't
 
