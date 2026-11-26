@@ -2,7 +2,7 @@
 
 **You decide what agents can touch.**
 
-TermCraft is a native SSH client for macOS 26 and later, available in the Mac App Store. It has a built-in MCP server, so Claude Code, Codex, Cursor, VS Code and Claude Desktop can work with the hosts you saved in TermCraft. For each host you choose whether agents can't see it, have to ask first, or may run commands on their own. Commands on production hosts and commands that look destructive always wait for you, and approving them takes Touch ID or your Mac password. Every tool call lands in an activity log on your Mac.
+TermCraft is a native SSH client for macOS 26 and later, available in the Mac App Store. It has a built-in MCP server, so Claude Code, Codex, Cursor, VS Code and Claude Desktop can work with the hosts you saved in TermCraft. For each host you choose whether agents can't see it, have to ask first, or may run commands on their own. Commands on production hosts and commands that look destructive always wait for you. Destructive ones also need Touch ID or your Mac password. Every tool call lands in an activity log on your Mac.
 
 This repository holds the setup guide, a Claude Code plugin with a skill, and the metadata that MCP directories need. There is no app code in it. The files here are MIT-licensed; the TermCraft app itself is proprietary.
 
@@ -15,7 +15,7 @@ This repository holds the setup guide, a Claude Code plugin with a skill, and th
 flowchart LR
     A["AI agent<br/>Claude Code, Codex, Cursor, ..."] -- "HTTP to 127.0.0.1:47823<br/>with bearer token" --> S["MCP server<br/>inside TermCraft"]
     S --> P{"Host access level<br/>and pause switch"}
-    P -- "approval needed" --> U["Approval card in TermCraft<br/>Touch ID for production<br/>and destructive commands"]
+    P -- "approval needed" --> U["Approval card in TermCraft<br/>Touch ID for<br/>destructive commands"]
     P -- "Full access" --> C["SSH connection<br/>keys from Keychain or Secure Enclave"]
     U -- "approved" --> C
     C --> H[("Your host")]
@@ -43,9 +43,9 @@ Even at Full access, TermCraft always asks first for:
 - commands caught by the destructive-command check, for example `rm -rf`, `mkfs`, `dd of=`, `shutdown`, `DROP TABLE`, `kubectl delete`, `terraform destroy` or `git push --force`
 - deleting a host, and changing a host's address, port, user, key or environment (if you let agents change the library at all)
 
-### Production needs your fingerprint
+### Touch ID for destructive changes
 
-To approve anything in that list, you confirm with Touch ID or your Mac password. The approval card shows the client's name, the host, the command and the one-sentence reason the agent gave.
+You approve production commands with a click. Destructive commands, deleting a host and changing a host's address, port, user, key or environment need Touch ID or your Mac password. The approval card shows the client's name, the host, the command and the one-sentence reason the agent gave.
 
 ### Other controls
 

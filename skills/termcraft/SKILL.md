@@ -21,7 +21,7 @@ TermCraft is a Mac SSH client. Its MCP server lets you run commands on hosts the
 ## Expect to wait for approval
 
 - A call can take up to two minutes while the user decides. Wait for the result. Don't send the same command again or in parallel while it is pending.
-- Production hosts (`environment: production`) and commands that look destructive always ask, and the user confirms them with Touch ID.
+- Production hosts (`environment: production`) and commands that look destructive always ask. The user confirms destructive commands with Touch ID.
 - Group related read-only checks into one command so the user approves once instead of several times.
 
 ## Prefer read-only commands
